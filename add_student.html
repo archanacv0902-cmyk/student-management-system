@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Register New Student</h2>
+
+<form method="POST" class="student-form">
+
+    <label>Student Name</label>
+    <input type="text" name="student_name" required>
+
+    <label>Age</label>
+    <input type="number" name="age" min="1" required>
+
+    <label>Gender</label>
+    <select name="gender" required>
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Phone</label>
+    <input type="text" name="phone">
+
+    <label>City</label>
+    <input type="text" name="city" required>
+
+    <button type="submit" class="btn">
+        Register Student
+    </button>
+
+</form>
+
+{% endblock %}

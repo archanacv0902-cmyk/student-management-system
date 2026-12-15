@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Student MS</h2>
+
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <a href="{{ url_for('students') }}">Students</a>
+    <a href="{{ url_for('add_student') }}">Add Student</a>
+    <a href="{{ url_for('courses') }}">Courses</a>
+    <a href="{{ url_for('add_course') }}">Add Course</a>
+    <a href="{{ url_for('enrollments') }}">Enrollments</a>
+    <a href="{{ url_for('enroll_student') }}">Enroll Student</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <h2>Student Management System</h2>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+</body>
+</html>

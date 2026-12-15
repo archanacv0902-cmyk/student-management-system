@@ -1,0 +1,45 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Enroll Student in Course</h2>
+
+<form method="POST" class="student-form">
+
+    <label>Select Student</label>
+
+    <select name="student_id" required>
+        <option value="">Choose Student</option>
+
+        {% for student in students %}
+        <option value="{{ student.student_id }}">
+            {{ student.student_name }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <label>Select Course</label>
+
+    <select name="course_id" required>
+        <option value="">Choose Course</option>
+
+        {% for course in courses %}
+        <option value="{{ course.course_id }}">
+            {{ course.course_name }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <label>Enrollment Date</label>
+    <input type="date" name="enrollment_date" required>
+
+    <button type="submit" class="btn">
+        Enroll Student
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Student Details</h2>
+
+<form method="POST" class="student-form">
+
+    <label>Student Name</label>
+    <input type="text" name="student_name"
+           value="{{ student.student_name }}" required>
+
+    <label>Age</label>
+    <input type="number" name="age"
+           value="{{ student.age }}" min="1" required>
+
+    <label>Gender</label>
+    <select name="gender" required>
+        <option value="Male"
+            {% if student.gender == 'Male' %}selected{% endif %}>
+            Male
+        </option>
+
+        <option value="Female"
+            {% if student.gender == 'Female' %}selected{% endif %}>
+            Female
+        </option>
+
+        <option value="Other"
+            {% if student.gender == 'Other' %}selected{% endif %}>
+            Other
+        </option>
+    </select>
+
+    <label>Email</label>
+    <input type="email" name="email"
+           value="{{ student.email }}" required>
+
+    <label>Phone</label>
+    <input type="text" name="phone"
+           value="{{ student.phone or '' }}">
+
+    <label>City</label>
+    <input type="text" name="city"
+           value="{{ student.city }}" required>
+
+    <button type="submit" class="btn">
+        Update Student
+    </button>
+
+</form>
+
+{% endblock %}

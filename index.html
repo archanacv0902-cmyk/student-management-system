@@ -1,0 +1,45 @@
+
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dashboard Overview</h2>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <h1>{{ total_students }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Total Courses</h3>
+        <h1>{{ total_courses }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Total Enrollments</h3>
+        <h1>{{ total_enrollments }}</h1>
+    </div>
+
+</div>
+
+<h2>Students by City</h2>
+
+<table>
+    <tr>
+        <th>City</th>
+        <th>Total Students</th>
+    </tr>
+
+    {% for city in city_data %}
+    <tr>
+        <td>{{ city.city }}</td>
+        <td>{{ city.total }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}
